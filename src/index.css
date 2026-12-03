@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@import "swiper/css";
+@import "swiper/css/pagination";
+@import "swiper/css/navigation";
+
+@theme {
+  --color-primary: #2563EB;
+  --color-primary-hover: #1D4ED8;
+  --color-navy: #0F172A;
+  --color-tint: #EFF6FF;
+  --color-canvas: #F8FAFC;
+  --color-border: #E2E8F0;
+  --color-muted: #64748B;
+  --color-success: #16A34A;
+  --color-warning: #F59E0B;
+  --color-danger: #DC2626;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F8FAFC;
+    color: #0F172A;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #2563EB;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes mediflow-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-mediflow-marquee {
+  display: flex;
+  width: max-content;
+  animation: mediflow-marquee 28s linear infinite;
+}
+
+.animate-mediflow-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Swiper clean healthcare overrides */
+.mediflow-hero-swiper .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.55);
+  opacity: 1;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms ease;
+}
+
+.mediflow-hero-swiper .swiper-pagination-bullet-active {
+  background: #FFFFFF;
+  width: 24px;
+  border-radius: 9999px;
+}
+
+.mediflow-hero-swiper .swiper-button-next,
+.mediflow-hero-swiper .swiper-button-prev {
+  color: #0F172A;
+  background: rgba(255, 255, 255, 0.92);
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease;
+}
+
+.mediflow-hero-swiper .swiper-button-next::after,
+.mediflow-hero-swiper .swiper-button-prev::after {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.mediflow-hero-swiper .swiper-button-next svg,
+.mediflow-hero-swiper .swiper-button-prev svg {
+  width: 15px;
+  height: 15px;
+}
+
+.mediflow-hero-swiper .swiper-button-next:hover,
+.mediflow-hero-swiper .swiper-button-prev:hover {
+  background: #FFFFFF;
+  transform: scale(1.05);
+}
+
+@media (max-width: 767px) {
+  .mediflow-hero-swiper .swiper-button-next,
+  .mediflow-hero-swiper .swiper-button-prev {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

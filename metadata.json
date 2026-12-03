@@ -1,0 +1,6 @@
+{
+  "name": "MediFlow",
+  "description": "MediFlow — Your Health, Our Priority. Licensed online pharmacy for genuine medicines, vitamins, medical devices, and daily healthcare essentials.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
