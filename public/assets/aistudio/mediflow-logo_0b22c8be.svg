@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="124 176 712 186" width="712" height="186" role="img" aria-labelledby="t">
+  <title id="t">MediFlow Online Pharmacy</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@700&amp;family=Bebas+Neue&amp;display=swap");
+  </style>
+  <g transform="translate(129.109 182) scale(1.83333)">
+    <rect x="50" y="8" width="20" height="38" rx="10" fill="#2563EB"/>
+    <rect x="50" y="50" width="38" height="20" rx="10" fill="#16A34A"/>
+    <rect x="26" y="50" width="20" height="38" rx="10" fill="#1D4ED8"/>
+    <rect x="8" y="26" width="38" height="20" rx="10" fill="#93C5FD"/>
+  </g>
+  <text x="345.1" y="314" font-family="Inter, sans-serif" font-size="109" font-weight="700" letter-spacing="-3.815"><tspan fill="#0F172A">Medi</tspan><tspan fill="#2563EB">Flow</tspan></text>
+  <text x="349.1" y="346" font-family="'Bebas Neue', sans-serif" font-size="22" letter-spacing="4.4" fill="#475569">ONLINE PHARMACY</text>
+</svg>
