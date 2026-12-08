@@ -1,15 +1,15 @@
 export const HERO_IMAGES = {
-  pharmacyCare: '/dist/assets/images/hero_pharmacy_care_1795281452071.jpg',
-  vitaminsWellness: '/dist/assets/images/hero_vitamins_wellness_1795281453184.jpg',
-  medicalDevices: '/dist/assets/images/hero_medical_devices_1795281453149.jpg',
+  pharmacyCare: '/public/assets/images/hero_pharmacy_care_1795281452071.jpg',
+  vitaminsWellness: '/public/assets/images/hero_vitamins_wellness_1795281453184.jpg',
+  medicalDevices: '/public/assets/images/hero_medical_devices_1795281453149.jpg',
 };
 
 export const PRODUCT_IMAGES = {
-  medicine: '/dist/assets/images/prod_medicine_box_1795281453652.jpg',
-  vitamin: '/dist/assets/images/prod_vitamin_bottle_1795281452882.jpg',
-  skincare: '/dist/assets/images/prod_skincare_pump_1795281453144.jpg',
-  bpMonitor: '/dist/assets/images/prod_bp_monitor_1795281453303.jpg',
-  baby: '/dist/assets/images/prod_baby_lotion_1795281452788.jpg',
+  medicine: '/public/assets/images/prod_medicine_box_1795281453652.jpg',
+  vitamin: '/public/assets/images/prod_vitamin_bottle_1795281452882.jpg',
+  skincare: '/public/assets/images/prod_skincare_pump_1795281453144.jpg',
+  bpMonitor: '/public/assets/images/prod_bp_monitor_1795281453303.jpg',
+  baby: '/public/assets/images/prod_baby_lotion_1795281452788.jpg',
 };
 
 export const HERO_SLIDES = [
