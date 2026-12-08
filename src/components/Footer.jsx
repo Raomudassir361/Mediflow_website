@@ -101,12 +101,7 @@ export const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/faqs" className="hover:text-white transition-colors">
-                  Frequently Asked Questions
-                </Link>
-              </li>
-              <li>
-                <Link to="/help" className="hover:text-white transition-colors">
+                <Link to="/contact" className="hover:text-white transition-colors">
                   Help & Support Center
                 </Link>
               </li>
@@ -125,16 +120,16 @@ export const Footer = () => {
             </h3>
             <ul className="space-y-2.5 text-sm text-slate-300">
               <li className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                <span>740 Mercer Wellness Way, Seattle, WA 98109</span>
+                <MapPin className="w-4 h-4  hrink-0  mt-0.5" />
+                <span>Mediflow store DHA</span>
               </li>
               <li className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-primary shrink-0" />
-                <span className="tabular-nums">+1 (800) 555-0194 (8 AM – 10 PM)</span>
+                <Phone className="w-4 h-4  shrink-0" />
+                <span className="tabular-nums">+92 3002707939 (8 AM – 10 PM)</span>
               </li>
               <li className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-primary shrink-0" />
-                <span>care@mediflowpharmacy.com</span>
+                <Mail className="w-4 h-4  shrink-0" />
+                <span>invitation.mediflow.com</span>
               </li>
             </ul>
 
@@ -159,7 +154,7 @@ export const Footer = () => {
                   />
                   <button
                     type="submit"
-                    className="h-10 px-3.5 rounded-xl bg-primary hover:bg-primary-hover text-white text-xs font-semibold transition-colors shrink-0 cursor-pointer"
+                    className="h-10 px-3.5 rounded-xl bg-white hover:bg-primary text-primary hover:text-white text-xs font-semibold transition-colors shrink-0 cursor-pointer"
                   >
                     Join
                   </button>
