@@ -41,7 +41,7 @@ export const AboutPage = () => {
             </Link>
             <Link
               to="/contact"
-              className="h-11 px-5 rounded-xl border border-border bg-white text-navy hover:bg-canvas text-sm font-semibold inline-flex items-center"
+              className="h-11 px-5 rounded-xl border border-border bg-white text-navy hover:bg-tint text-sm font-semibold inline-flex items-center"
             >
               Speak With a Pharmacist
             </Link>

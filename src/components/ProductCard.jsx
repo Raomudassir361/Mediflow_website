@@ -36,7 +36,7 @@ export const ProductCard = ({ product }) => {
       );
     }
     addToCart(product.id, 1);
-    setIsCartOpen(true);
+    // setIsCartOpen(true);
   };
 
   return (
@@ -181,7 +181,7 @@ export const ProductCard = ({ product }) => {
             type="button"
             disabled={!product.inStock}
             onClick={handleAdd}
-            className="w-full min-h-10 sm:min-h-10.5 px-2.5 sm:px-3 py-2 rounded-xl bg-primary hover:bg-primary-hover disabled:bg-slate-200 disabled:text-slate-500 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:cursor-not-allowed whitespace-nowrap"
+            className="w-full min-h-10 sm:min-h-10.5 px-2.5 sm:px-3 py-2 rounded-xl bg-primary hover:bg-ink disabled:bg-slate-200 disabled:text-slate-500 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:cursor-not-allowed whitespace-nowrap"
           >
             {product.requiresPrescription ? (
               <FileCheck2 className="w-4 h-4 shrink-0" />

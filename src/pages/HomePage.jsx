@@ -468,8 +468,7 @@ export const HomePage = () => {
               <button
                 type="button"
                 onClick={() => setIsPrescriptionModalOpen(true)}
-                className="h-11 px-5 rounded-xl bg-primary hover:bg-primary-hover text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
-              >
+                className="h-11 px-5 rounded-xl bg-tint hover:bg-tint-hover border border-border text-primary text-sm font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer">
                 <FileUp className="w-4 h-4" />
                 <span>Upload Prescription</span>
               </button>

@@ -154,7 +154,7 @@ export const Footer = () => {
                   />
                   <button
                     type="submit"
-                    className="h-10 px-3.5 rounded-xl bg-white hover:bg-primary text-primary hover:text-white text-xs font-semibold transition-colors shrink-0 cursor-pointer"
+                    className="h-10 px-3.5 rounded-xl bg-white hover:bg-tint border border-border text-primary  text-xs font-semibold transition-colors shrink-0 cursor-pointer"
                   >
                     Join
                   </button>

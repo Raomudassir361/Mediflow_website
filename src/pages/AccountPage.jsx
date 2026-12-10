@@ -160,14 +160,14 @@ export const AccountPage = () => {
         <div className="flex flex-wrap items-center gap-2.5">
           <Link
             to="/track-order"
-            className="h-10 px-4 rounded-xl bg-primary hover:bg-primary-hover text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+            className="h-10 px-4 rounded-xl bg-white hover:bg-tint text-primary border border-border text-sm font-semibold inline-flex items-center gap-2 transition-colors"
           >
             <Truck className="w-4 h-4" />
             <span>Track Order</span>
           </Link>
           <Link
             to="/orders"
-            className="h-10 px-4 rounded-xl bg-tint hover:bg-blue-100 text-primary text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+            className="h-10 px-4 rounded-xl bg-white hover:bg-tint text-primary border border-border text-sm font-semibold inline-flex items-center gap-2 transition-colors"
           >
             <Package className="w-4 h-4" />
             <span>My Orders</span>
@@ -178,7 +178,7 @@ export const AccountPage = () => {
               logout();
               navigate('/');
             }}
-            className="h-10 px-4 rounded-xl border border-border bg-white text-navy hover:bg-canvas text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
+            className="h-10 px-4 rounded-xl border border-border bg-white text-primary hover:bg-tint text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
           >
             <LogOut className="w-4 h-4" />
             <span>Sign Out</span>

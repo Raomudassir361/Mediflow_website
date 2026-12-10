@@ -7,6 +7,7 @@
   --bg-page: #ffffff;
   --bg-surface: #ffffff;
   --bg-tinted: #ebdfdf;
+  --bg-tinted-hover: #d9cfcf;
   --border-clinical: #e4e0d1;
 
   --medical-primary: #14365D;
@@ -21,9 +22,10 @@
 
 @theme {
   --color-primary: var(--medical-primary);
-  --color-primary-hover: var(--medical-secondary);
+  --color-primary-hover: var(--text-primary);
   --color-navy: var(--medical-primary);
   --color-tint: var(--bg-tinted);
+  --color-tint-hover: var(--bg-tinted-hover);
   --color-canvas: var(--bg-page);
   --color-border: var(--border-clinical);
   --color-muted: var(--text-secondary);

@@ -308,7 +308,7 @@ export const Header = () => {
           <Link
             to={user ? '/account' : '/login'}
             aria-label={user ? 'My Account' : 'Sign In'}
-            className="relative h-9 sm:h-10 px-2 sm:px-2.5 rounded-xl hover:bg-tint text-navy flex items-center gap-1.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0"
+            className="relative h-9 sm:h-10 px-2 sm:px-2.5 border border-border rounded-xl hover:bg-tint text-primary flex items-center gap-1.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0"
           >
             <User className="w-5 h-5 text-navy" strokeWidth={1.9} />
             <span className="hidden xl:inline">
@@ -325,7 +325,7 @@ export const Header = () => {
             type="button"
             onClick={() => setIsCartOpen(true)}
             aria-label={`Open shopping cart (${cartCount} items)`}
-            className="relative h-9 sm:h-10 px-2 sm:px-3 rounded-xl hover:bg-tint text-navy flex items-center gap-1.5 sm:gap-2 text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="relative h-9 sm:h-10 px-2 sm:px-3 rounded-xl border border-border hover:bg-tint text-primary flex items-center gap-1.5 sm:gap-2 text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5 text-primary" strokeWidth={2} />
             <span className="hidden sm:inline">Cart</span>
