@@ -27,3 +27,4 @@ The backend must allow the exact deployed website origin in `WEBSITE_URL` and
 enable credentialed CORS. For a cross-site HTTPS deployment, configure
 `COOKIE_SAMESITE=none` so the customer refresh cookie can be sent by the browser.
 # Mediflow_website
+# Mediflow_website
