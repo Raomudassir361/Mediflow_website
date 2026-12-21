@@ -69,7 +69,7 @@ export const StoreProvider = ({ children }) => {
   const loadOrders = useCallback(async () => {
     const collected = [];
     let page = 1;
-    let total = 0;
+    let total;
     do {
       const response = await apiRequest(`/store/orders?page=${page}&limit=100`, { auth: true });
       collected.push(...(response.data || []).map(mapOrder));
@@ -253,8 +253,8 @@ export const StoreProvider = ({ children }) => {
       return exists ? previous.filter((id) => id !== productId) : [...previous, productId];
     });
   };
-  const markProductViewed = (productId) =>
-    setRecentlyViewed((previous) => [productId, ...previous.filter((id) => id !== productId)].slice(0, 8));
+  const markProductViewed = useCallback((productId) =>
+    setRecentlyViewed((previous) => [productId, ...previous.filter((id) => id !== productId)].slice(0, 8)), []);
 
   const login = async (email, password) => {
     setAuthLoading(true);

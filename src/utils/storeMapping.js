@@ -34,9 +34,11 @@ export function mapMedicine(medicine, featured = false) {
   const medicineTags = Array.isArray(medicine.tags)
     ? medicine.tags.map((tag) => String(tag).toLowerCase())
     : [];
+  const defaultTags = (defaultProduct?.tags || []).filter((tag) => tag !== 'offer');
   const tags = Array.from(new Set([
-    ...(defaultProduct?.tags || []),
-    ...medicineTags,
+    ...defaultTags,
+    ...medicineTags.filter((tag) => tag !== 'offer'),
+    ...(medicine.onOffer === true ? ['offer'] : []),
     ...(featured ? ['featured'] : []),
   ]));
 
@@ -48,10 +50,12 @@ export function mapMedicine(medicine, featured = false) {
     category: categoryName || 'Other',
     categorySlug: slugify(categoryName || 'other'),
     price,
-    originalPrice:
-      Number(medicine.originalPrice || medicine.compareAtPrice || 0) ||
-      defaultProduct?.originalPrice,
-    packSize: [medicine.strength, medicine.dosageForm].filter(Boolean).join(' · ') || 'Healthcare product',
+    originalPrice: medicine.originalPrice != null
+      ? Number(medicine.originalPrice)
+      : medicine.compareAtPrice != null
+        ? Number(medicine.compareAtPrice)
+        : defaultProduct?.originalPrice,
+    packSize: medicine.packSize || [medicine.strength, medicine.dosageForm].filter(Boolean).join(' · ') || 'Healthcare product',
     dosageForm: medicine.dosageForm || '',
     inStock: stockLabel !== 'out',
     stockLabel,
@@ -61,7 +65,7 @@ export function mapMedicine(medicine, featured = false) {
     image,
     tags,
     shortDescription: medicine.description || '',
-    activeIngredients: medicine.genericName || '',
+    activeIngredients: medicine.activeIngredients || medicine.genericName || '',
     usageDirections: '',
     storageInfo: medicine.storageInfo || '',
     warnings: medicine.prescriptionRequired ? 'Prescription required. Pharmacist verification is required before dispensing.' : '',

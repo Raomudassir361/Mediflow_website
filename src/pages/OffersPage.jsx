@@ -8,11 +8,10 @@ export const OffersPage = () => {
   const pageRef = useRef(null);
   useGsapPageAnimations(pageRef, []);
 
-  const discountedProducts = useMemo(() => {
-    return products.filter(
-      (p) => (p.originalPrice && p.originalPrice > p.price) || p.tags.includes('offer')
-    );
-  }, [products]);
+  const offerProducts = useMemo(
+    () => products.filter((product) => product.tags.includes('offer')),
+    [products],
+  );
 
   return (
     <div ref={pageRef} className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-10">
@@ -25,21 +24,20 @@ export const OffersPage = () => {
         </p>
       </div>
 
-      {/* Discounted products are shown only when the catalog exposes a real discount. */}
       <div>
         <h2 data-gsap="reveal" className="text-xl font-bold text-navy mb-5">
-          Current Pharmacy Offers ({discountedProducts.length})
+          Current Pharmacy Offers ({offerProducts.length})
         </h2>
-        {discountedProducts.length ? (
+        {offerProducts.length ? (
           <div
             data-gsap="stagger"
             className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"
           >
-            {discountedProducts.map((product) => <ProductCard key={product.id} product={product} />)}
+            {offerProducts.map((product) => <ProductCard key={product.id} product={product} />)}
           </div>
         ) : (
           <p className="rounded-2xl border border-border bg-white p-8 text-sm text-muted">
-            No discounted items are currently listed in the live pharmacy catalog.
+            No products are currently included in offers.
           </p>
         )}
       </div>

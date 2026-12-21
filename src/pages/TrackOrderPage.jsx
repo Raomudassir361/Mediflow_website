@@ -51,7 +51,7 @@ export const TrackOrderPage = () => {
         clearProps: 'transform,opacity',
       }
     );
-  }, [matchedOrder?.id]);
+  }, [matchedOrder]);
 
   if (authLoading) {
     return <div className="min-h-[40vh] grid place-items-center text-sm text-muted" role="status">Loading your order history…</div>;

@@ -15,8 +15,7 @@ import { formatRupees } from '../utils/currency';
 import { gsap, prefersReducedMotion } from '../utils/gsapMotion';
 
 export const ProductCard = ({ product }) => {
-  const { addToCart, wishlist, toggleWishlist, setQuickViewProduct, setIsCartOpen } =
-    useStore();
+  const { addToCart, wishlist, toggleWishlist, setQuickViewProduct } = useStore();
   const addBtnRef = useRef(null);
   const isWishlisted = wishlist.includes(product.id);
   const hasDiscount =
@@ -56,13 +55,15 @@ export const ProductCard = ({ product }) => {
             />
           </Link>
 
-          {/* Top-left subtle indicator only if discounted or Rx */}
-          {(hasDiscount || product.requiresPrescription) && (
+          {/* Top-left indicator for discounts, offers, and prescription-only items */}
+          {(hasDiscount || product.tags.includes('offer') || product.requiresPrescription) && (
             <div className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 bg-white/95 backdrop-blur-xs text-navy text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md shadow-xs border border-border/70">
               {product.requiresPrescription ? (
                 <span className="text-danger">Rx Required</span>
-              ) : (
+              ) : hasDiscount ? (
                 <span className="text-success">Save {discountPercent}%</span>
+              ) : (
+                <span className="text-success">Offer</span>
               )}
             </div>
           )}

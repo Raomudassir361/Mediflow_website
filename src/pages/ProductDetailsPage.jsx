@@ -48,7 +48,7 @@ export const ProductDetailsPage = () => {
       setQuantity(1);
     }
     window.scrollTo(0, 0);
-  }, [product?.id]);
+  }, [product, markProductViewed]);
 
   useEffect(() => {
     if (!tabContentRef.current || prefersReducedMotion()) return;

@@ -13,19 +13,41 @@ export const LoginPage = () => {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
 
   useGsapPageAnimations(pageRef, []);
 
+  const validateField = (field, value) => {
+    let message = '';
+    if (field === 'email') {
+      if (!value.trim()) message = 'Email address is required.';
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())) message = 'Enter a valid email address.';
+      else if (value.trim().length > 254) message = 'Email address must be 254 characters or fewer.';
+    }
+    if (field === 'password') {
+      if (!value) message = 'Password is required.';
+      else if (value.length < 8) message = 'Password must be at least 8 characters.';
+      else if (value.length > 128) message = 'Password must be 128 characters or fewer.';
+    }
+    setFieldErrors((previous) => ({ ...previous, [field]: message }));
+    return message;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    const emailError = validateField('email', email);
+    const passwordError = validateField('password', password);
+    if (emailError || passwordError) return;
+
     setSubmitting(true);
     try {
       await login(email.trim(), password);
       navigate(location.state?.from || '/account', { replace: true });
     } catch (requestError) {
       setError(requestError.message);
+      if (requestError.details) setFieldErrors(requestError.details);
     } finally {
       setSubmitting(false);
     }
@@ -58,10 +80,21 @@ export const LoginPage = () => {
                 required
                 maxLength={254}
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full h-11 pl-10 pr-4 rounded-xl border border-border text-sm text-navy focus:border-primary focus:outline-none"
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (fieldErrors.email) setFieldErrors((previous) => ({ ...previous, email: '' }));
+                }}
+                onBlur={(e) => validateField('email', e.target.value)}
+                aria-invalid={Boolean(fieldErrors.email)}
+                aria-describedby={fieldErrors.email ? 'login-email-error' : undefined}
+                className={`w-full h-11 pl-10 pr-4 rounded-xl border text-sm text-navy focus:border-primary focus:outline-none ${
+                  fieldErrors.email ? 'border-red-500' : 'border-border'
+                }`}
               />
             </div>
+            {fieldErrors.email && (
+              <p id="login-email-error" className="mt-1.5 text-xs text-red-700">{fieldErrors.email}</p>
+            )}
           </div>
 
           <div>
@@ -77,8 +110,16 @@ export const LoginPage = () => {
                 minLength={8}
                 maxLength={128}
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full h-11 pl-10 pr-11 rounded-xl border border-border text-sm text-navy focus:border-primary focus:outline-none"
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  if (fieldErrors.password) setFieldErrors((previous) => ({ ...previous, password: '' }));
+                }}
+                onBlur={(e) => validateField('password', e.target.value)}
+                aria-invalid={Boolean(fieldErrors.password)}
+                aria-describedby={fieldErrors.password ? 'login-password-error' : undefined}
+                className={`w-full h-11 pl-10 pr-11 rounded-xl border text-sm text-navy focus:border-primary focus:outline-none ${
+                  fieldErrors.password ? 'border-red-500' : 'border-border'
+                }`}
               />
               <button
                 type="button"
@@ -89,6 +130,9 @@ export const LoginPage = () => {
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
             </div>
+            {fieldErrors.password && (
+              <p id="login-password-error" className="mt-1.5 text-xs text-red-700">{fieldErrors.password}</p>
+            )}
           </div>
 
           <button
